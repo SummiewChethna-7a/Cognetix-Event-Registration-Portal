@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Event Registration — Cognetix</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: #091a4b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+
+    .card {
+      background: #fefcdd;
+      border: 1px solid #C8960C;
+      border-radius: 6px;
+      max-width: 500px;
+      width: 100%;
+      padding: 48px 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 5px;
+      background: #0F5A90;
+    }
+
+    .gold-line {
+      position: absolute;
+      top: 5px; left: 0;
+      width: 100%; height: 2px;
+      background: #C8960C;
+    }
+
+    .side-bar {
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: #C8960C;
+    }
+
+    .header { text-align: center; margin-bottom: 28px; }
+
+    .crown-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .crown-line { width: 50px; height: 1px; background: #C8960C; }
+    .crown-sym { font-size: 16px; color: #C8960C; letter-spacing: 6px; }
+
+    .eyebrow {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: #0A72AE;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      color: #091a4b;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    h1 em { color: #C8960C; font-style: italic; }
+
+    .sub {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 2.5px;
+      color: #5382a4;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .div-line { flex: 1; height: 1px; background: #C8960C; }
+    .div-gem {
+      width: 6px; height: 6px;
+      background: #0F5A90;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .field { margin-bottom: 20px; }
+
+    label {
+      display: block;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      color: #0F5A90;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #ead2a0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      color: #091a4b;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input::placeholder { color: #b8c8d8; }
+    input:focus, select:focus { border-color: #0F5A90; }
+
+    button {
+      width: 100%;
+      margin-top: 26px;
+      padding: 15px;
+      background: #091a4b;
+      color: #C8960C;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, letter-spacing 0.2s;
+    }
+
+    button:hover { background: #0F5A90; color: #fefcdd; letter-spacing: 6px; }
+    button:active { transform: scale(0.99); }
+
+    #message {
+      display: none;
+      margin-top: 18px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0F5A90;
+      background: #f0f6ff;
+      border: 1px solid #C8960C;
+      border-radius: 4px;
+      padding: 14px;
+    }
+
+    #error {
+      display: none;
+      margin-top: 18px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8B1a1a;
+      background: #fff5f5;
+      border: 1px solid #e8a0a0;
+      border-radius: 4px;
+      padding: 14px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .f-line { width: 40px; height: 1px; background: #C8960C; }
+    .f-gem { width: 5px; height: 5px; background: #0F5A90; transform: rotate(45deg); }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+  <div class="gold-line"></div>
+  <div class="side-bar"></div>
+
+  <div class="header">
+    <div class="crown-row">
+      <div class="crown-line"></div>
+      <span class="crown-sym">✦ ♔ ✦</span>
+      <div class="crown-line"></div>
+    </div>
+    <div class="eyebrow">Cognetix &nbsp;·&nbsp; Event Portal</div>
+    <h1>Reserve Your <em>Seat</em></h1>
+    <p class="sub">Secure your place at the event</p>
+  </div>
+
+  <div class="divider">
+    <div class="div-line"></div>
+    <div class="div-gem"></div>
+    <div class="div-line"></div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label>First Name</label>
+      <input type="text" id="first_name" placeholder="e.g. Sofia"/>
+    </div>
+    <div class="field">
+      <label>Last Name</label>
+      <input type="text" id="last_name" placeholder="e.g. Khan"/>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="your@email.com"/>
+  </div>
+
+  <div class="field">
+    <label>Phone Number</label>
+    <input type="tel" id="phone" placeholder="+91 00000 00000"/>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label>Select Event</label>
+      <select id="event_id">
+        <option value="">-- Choose --</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>No. of Tickets</label>
+      <select id="tickets">
+        <option value="">-- Select --</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4+</option>
+      </select>
+    </div>
+  </div>
+
+  <button onclick="register()">Register Now &nbsp;✦</button>
+  <div id="message">✦ Registration confirmed! See you at the event, royalty. ✦</div>
+  <div id="error"></div>
+
+  <div class="footer-row">
+    <div class="f-line"></div>
+    <div class="f-gem"></div>
+    <div class="f-line"></div>
+  </div>
+</div>
+
+<script>
+  // Load events into dropdown
+  async function loadEvents() {
+    try {
+      const res = await fetch('http://localhost:3000/api/registration/events');
+      const events = await res.json();
+      const select = document.getElementById('event_id');
+      events.forEach(e => {
+        const option = document.createElement('option');
+        option.value = e.id;
+        option.textContent = e.name;
+        select.appendChild(option);
+      });
+    } catch {
+      console.error('Could not load events.');
+    }
+  }
+
+  // Submit registration
+  async function register() {
+    const first_name = document.getElementById('first_name').value.trim();
+    const last_name  = document.getElementById('last_name').value.trim();
+    const email      = document.getElementById('email').value.trim();
+    const phone      = document.getElementById('phone').value.trim();
+    const event_id   = document.getElementById('event_id').value;
+    const tickets    = document.getElementById('tickets').value;
+    const msgEl      = document.getElementById('message');
+    const errEl      = document.getElementById('error');
+
+    msgEl.style.display = 'none';
+    errEl.style.display = 'none';
+
+    if (!first_name || !last_name || !email || !phone || !event_id || !tickets) {
+      errEl.textContent = 'Please fill in all fields before registering.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    try {
+      const res = await fetch('http://localhost:3000/api/registration', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ first_name, last_name, email, phone, event_id, tickets })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        msgEl.style.display = 'block';
+        document.getElementById('first_name').value = '';
+        document.getElementById('last_name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('event_id').value = '';
+        document.getElementById('tickets').value = '';
+      } else {
+        errEl.textContent = data.error;
+        errEl.style.display = 'block';
+      }
+    } catch {
+      errEl.textContent = 'Cannot reach server. Is the backend running?';
+      errEl.style.display = 'block';
+    }
+  }
+
+  loadEvents();
+</script>
+</body>
+</html>
